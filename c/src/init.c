@@ -15,7 +15,7 @@ typedef struct {
 	const char **framebuffer;
 } Frame;
 
-void get_size(int* cols, int* rows) {
+void get_terminal_size(int* cols, int* rows) {
 	/**
 		Write the size of the current terminal to two provided ints
 	**/
@@ -48,7 +48,7 @@ Frame* init_frame_screen() {
 	**/
 
 	int cols, rows;
-	get_size(&cols, &rows);
+	get_terminal_size(&cols, &rows);
 	Frame* f = init_frame(cols, rows);
 	return f;
 }
@@ -83,7 +83,7 @@ void disp_frame(Frame* f) {
 
 void test_screensize() {
 	int cols, rows;
-	get_size(&cols, &rows);
+	get_terminal_size(&cols, &rows);
 	printf("Size: %d cols x %d rows\n",cols,rows);
 }
 
